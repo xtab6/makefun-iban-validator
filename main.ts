@@ -22,10 +22,11 @@ if (process.argv[2]) {
   inPath = process.argv[2];
   outPath = process.argv[3];
 } else {
-  const name = fs.readdirSync('/input')[0];
-  inPath = '/input/' + name;
-  outDir = '/output';
-  outPath = '/output/' + name.slice(0, -3) + '.out';
+  const inDir = process.env.MAKEFUN_INPUT_DIR || '/input';
+  outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+  const name = fs.readdirSync(inDir)[0];
+  inPath = inDir + '/' + name;
+  outPath = outDir + '/' + name.slice(0, -3) + '.out';
 }
 
 const buf = fs.readFileSync(inPath);
